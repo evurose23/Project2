@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lavender: #b19cd9;
+            --dark-lavender: #8b5fb8;
+            --light-lavender: #e6d5f0;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --dark-gray: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-lavender) 100%);
+            color: #333;
+            scroll-behavior: smooth;
+            height: 100vh;
+            overflow-y: scroll;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--lavender);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-lavender);
+        }
+
+        /* Header/Navigation */
+        header {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-lavender) 100%);
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--lavender), var(--light-lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--lavender);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--light-lavender);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section Styling */
+        section {
+            background: var(--black);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-left: 5px solid var(--lavender);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section h2 {
+            color: var(--dark-lavender);
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--lavender);
+            display: inline-block;
+        }
+
+        section h3 {
+            color: var(--lavender);
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--lavender), var(--dark-lavender));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .contact-text {
+            color: var(--white);
+        }
+
+        .contact-text a {
+            color: var(--dark-lavender);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-name {
+            font-size: 36px;
+            color: var(--dark-lavender);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .profile-title {
+            font-size: 18px;
+            color: var(--lavender);
+            font-weight: 600;
+        }
+
+        .profile-summary {
+            background: rgba(177, 156, 217, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            line-height: 1.6;
+            color: var(--white);
+        }
+
+        /* Education Section */
+        .education-item {
+            background: rgba(177, 156, 217, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid var(--lavender);
+        }
+
+        .education-item h4 {
+            color: var(--light-lavender);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .education-item .year {
+            color: var(--lavender);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .education-item p {
+            color: var(--white);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .skills-category h3 {
+            color: var(--dark-lavender);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .skill-bar {
+            flex: 1;
+            background: var(--light-lavender);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            background: linear-gradient(90deg, var(--lavender), var(--dark-lavender));
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--white);
+            min-width: 100px;
+        }
+
+        /* Certifications Section */
+        .cert-item {
+            background: rgba(177, 156, 217, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cert-icon {
+            font-size: 32px;
+            color: var(--lavender);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .cert-details h4 {
+            color: var(--light-lavender);
+            margin-bottom: 5px;
+        }
+
+        .cert-details p {
+            color: var(--white);
+            font-size: 14px;
+        }
+
+        /* Languages Section */
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(177, 156, 217, 0.3);
+        }
+
+        .language-item:last-child {
+            border-bottom: none;
+        }
+
+        .language-name {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .language-level {
+            background: linear-gradient(90deg, var(--lavender), var(--dark-lavender));
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Projects Section */
+        .project-item {
+            background: rgba(177, 156, 217, 0.1);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(177, 156, 217, 0.3);
+        }
+
+        .project-title {
+            color: var(--light-lavender);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: var(--white);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: var(--lavender);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Project Links */
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .project-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--lavender);
+            color: var(--black);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background 0.3s ease;
+            border: 2px solid var(--lavender);
+            cursor: pointer;
+        }
+
+        .project-link-btn:hover {
+            transform: translateY(-3px);
+            background: var(--dark-lavender);
+            border-color: var(--dark-lavender);
+        }
+
+        .project-link-btn.secondary {
+            background: transparent;
+            color: var(--lavender);
+            border-color: var(--lavender);
+        }
+
+        .project-link-btn.secondary:hover {
+            background: var(--lavender);
+            color: var(--black);
+        }
+
+        /* Project URL */
+        .project-url {
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(177, 156, 217, 0.1);
+            border: 1px solid rgba(177, 156, 217, 0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-url-icon {
+            color: var(--lavender);
+            font-size: 16px;
+        }
+
+        .project-url-text {
+            color: var(--white);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .project-url-link {
+            color: var(--lavender);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .project-url-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hobby-card {
+            background: rgba(177, 156, 217, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .hobby-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(177, 156, 217, 0.3);
+        }
+
+        .hobby-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: var(--lavender);
+        }
+
+        .hobby-name {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--lavender);
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 3px solid var(--lavender);
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--lavender);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: var(--dark-lavender);
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                font-size: 12px;
+                gap: 10px;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+
+            section {
+                padding: 25px;
+            }
+
+            .profile-name {
+                font-size: 24px;
+            }
+
+            section h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Portfolio</div>
+            <nav>
+                <a href="#profile">Profile</a>
+                <a href="#contact">Contact</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#languages">Languages</a>
+                <a href="#projects">Projects</a>
+                <a href="#hobbies">Hobbies</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <section id="profile">
+            <div class="profile-header">
+                <div class="profile-name">EVERIN JOSE</div>
+                <div class="profile-title">WEB DEVELOPER</div>
+            </div>
+            <div class="profile-summary">
+                <p>Dedicated B.Sc. Information Technology passout with strong academic foundations and a passion for learning, demonstrated through workshops in Artificial Intelligence, Data Science, and Flutter development. Seeking opportunities to apply technical and leadership skills in IT and software development.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <a href="tel:+1234567890">+919744183843</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <a href="mailto:your.email@example.com"> everinjose01@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">Thrissur,Kerala - 680552</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="contact-text">
+                        <a href="https://www.linkedin.com/in/everin-j-798850315" target="_blank">LinkedIn Profile</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-wordpress"></i>
+                    </div>
+                    <div class="contact-text">
+                        <a href="https://everxn.wordpress.com/" target="_blank">WordPress Blog</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2>Education</h2>
+
+            <h3>College </h3>
+            <div class="education-item">
+                <h4>Bachelor of Science in Information Technology</h4>
+                <div class="year">2023 - 2026</div>
+                <p><strong>Nirmala College of Arts and Science</strong> | Meloor</p>
+                <p>GPA: 6.32 </p>
+            </div>
+
+            <h3>Higher Secondary School (CBSE)</h3>
+            <div class="education-item">
+                <h4>Stream: Bio Maths </h4>
+                <div class="year">2021 - 2023</div>
+                <p><strong>Nirmal Jyothi Central School</strong> | Mundur</p>
+                <p> Percentage: 74%</p>
+            </div>
+
+            <h3>High School (CBSE)</h3>
+            <div class="education-item">
+                <div class="year">2020 - 2021</div>
+                <p><strong>Nirmal Jyothi Central School</strong> | Mundur</p>
+                <p>Percentage: 81%</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skills-category">
+                    <h3>Technical Skills</h3>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">JavaScript</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">Python</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">HTML & CSS</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">React.js</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">SQL & Databases</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">GitHub</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Soft Skills</h3>
+                    
+                    <div class="skill-item">
+                        <span class="skill-name">Communication</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">Team Work</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">Problem Solving</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">Leadership</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">Time Management</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 87%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <span class="skill-name">Critical Thinking</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 89%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications">
+            <h2>Certifications</h2>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="cert-details">
+                    <h4>Basics of Computer Networking and Cloud Computing </h4>
+                    <p>KGISL | Issued: February 2025 | <a href="#" target="_blank"></a></p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="cert-details">
+                    <h4>AI and DATA SCIENCE workshop</h4>
+                    <p>IPCS Global | Issued: 2025 | <a href="#" target="_blank"></a></p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="cert-details">
+                    <h4>FLUTTER workshop</h4>
+                    <p>ZOOPLE Technologies | Issued: August 2025 | <a href="#" target="_blank"></a></p>
+                </div>
+            </div>
+
+           
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages">
+            <h2>Languages</h2>
+
+            <div class="language-item">
+                <span class="language-name">Malayalam</span>
+                <span class="language-level">Fluent (Native)</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">English</span>
+                <span class="language-level">Fluent</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">Hindi</span>
+                <span class="language-level">Intermediate</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">German</span>
+                <span class="language-level">Beginner</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">Tamil</span>
+                <span class="language-level">Intermediate</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="project-item">
+                <div class="project-title">Textile Designing Platform</div>
+                <div class="project-description">
+                    JEA DeZine is a textile-designing website built with JavaScript, React, Node.js, and MongoDB. It offers a digital drawing canvas for creating fabric patterns and design concepts. Fashion students can use it to make quick prototypes without physical materials. Designs are saved in MongoDB for easy editing and portfolio use. The tool speeds up the design process and boosts creativity through an interactive online workspace.
+
+                </div>
+                <div class="project-tags">
+                    <span class="tag">React.js</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">MongoDB</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/evurose23/Project1" class="project-link-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://evurose23.github.io/Project1/" class="project-link-btn secondary" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+                <div class="project-url">
+                    <i class="fas fa-link project-url-icon"></i>
+                    <p class="project-url-text">GitHub: <a href="https://github.com/evurose23/JEA-DeZine" class="project-url-link" target="_blank">github.com/evurose23/JEA-DeZine</a></p>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">My Portfolio</div>
+                <div class="project-description">
+                    Built a portfolio website for myself using HTML. The website features a clean and modern design, showcasing my skills, projects, and experience. It includes sections for my profile, contact information, education, skills, certifications, languages, projects, and hobbies. The website is fully responsive and optimized for performance.
+                </div>
+                <div class="project-tags">
+                    <span class="tag">HTML</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/evurose23/portfolio" class="project-link-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://evurose23.github.io/portfolio/" class="project-link-btn secondary" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+                <div class="project-url">
+                    <i class="fas fa-link project-url-icon"></i>
+                    <p class="project-url-text">Project Link: <a href="https://evurose23.github.io/portfolio/" class="project-url-link" target="_blank">https://evurose23.github.io/portfolio/</a></p>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Weather Forecast Application</div>
+                <div class="project-description">
+                    SKY WEATHER is a weather application that fetches real-time data from APIs, displays forecasts, and provides location-based services. Features include weather alerts and historical data analysis.
+                </div>
+                
+                
+                <div class="project-tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Weather API</span>
+                    <span class="tag">HTML/CSS</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/evurose23/SKYWEATHER" class="project-link-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://evurose23.github.io/SKYWEATHER/" class="project-link-btn secondary" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+                <div class="project-url">
+                    <i class="fas fa-link project-url-icon"></i>
+                    <p class="project-url-text">Project Link: <a href="https://evurose23.github.io/SKYWEATHER/" class="project-url-link" target="_blank">https://evurose23.github.io/SKYWEATHER/</a></p>
+                </div>
+            </div>
+
+</section>
+
+        <!-- Hobbies Section -->
+        <section id="hobbies">
+            <h2>Hobbies & Interests</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🧳</div>
+                    <div class="hobby-name">Traveling</div>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎸</div>
+                    <div class="hobby-name">Playing Guitar</div>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎨</div>
+                    <div class="hobby-name">Drawing</div>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">🏊</div>
+                    <div class="hobby-name">Swimming</div>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">💎</div>
+                    <div class="hobby-name">Making Jewelry</div>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">💃</div>
+                    <div class="hobby-name">Dancing</div>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">🖌️</div>
+                    <div class="hobby-name">Art & Craft</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy;  All rights reserved.</p>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/everin-j-798850315" class="social-link" target="_blank">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/evurose23" class="social-link" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.instagram.com/_bel_la_trixx_/" class="social-link" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://everxn.wordpress.com/" class="social-link" target="_blank">
+                <i class="fab fa-wordpress"></i>
+            </a>
+        </div>
+        <p>Feel free to reach out:  everinjose01@gmail.com</p>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.6s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
